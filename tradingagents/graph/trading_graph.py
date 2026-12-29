@@ -232,10 +232,11 @@ class TradingAgentsGraph:
         each analyst's ``ToolNode`` is assembled by name — so the three
         production concerns (超时/重试/结果裁剪) live in one place.
         """
+        config = getattr(self, "config", None) or {}
         registry = ToolRegistry(
-            timeout_seconds=self.config.get("tool_timeout_seconds"),
-            max_retries=self.config.get("tool_max_retries", 1),
-            max_result_chars=self.config.get("tool_max_result_chars", DEFAULT_MAX_RESULT_CHARS),
+            timeout_seconds=config.get("tool_timeout_seconds"),
+            max_retries=config.get("tool_max_retries", 1),
+            max_result_chars=config.get("tool_max_result_chars", DEFAULT_MAX_RESULT_CHARS),
         )
         # Register all tools once.
         registry.register_many(
