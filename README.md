@@ -81,4 +81,4 @@ pytest -m unit
 
 ## 致谢与来源
 
-本项目基于 [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents)（Apache-2.0 License）二次开发。上游的完整使用文档见 [UPSTREAM.md](./UPSTREAM.md)，完整变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
+本项目基于 [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents)（Apache-2.0 License）二次开发。上游的完整使用文档见 [UPSTREAM.md](./UPSTREAM.md)。
