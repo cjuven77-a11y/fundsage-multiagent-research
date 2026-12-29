@@ -95,7 +95,7 @@ def run_eval(symbol: str, data_dir: str = "fund_data") -> FactCheckReport:
     print(f"评测报告数：{len(reports)}")
     for i, (tf, m, u) in enumerate(per_report, 1):
         print(f"  报告{i}: 数字 {tf} 个，一致 {m}，幻觉 {u}")
-    print(f"--- 汇总 ---")
+    print("--- 汇总 ---")
     print(f"数字总数：{aggregate.total_facts}")
     print(f"一致（可回溯）：{aggregate.matched}")
     print(f"幻觉（不一致/不可回溯）：{aggregate.unmatched}")
@@ -103,7 +103,7 @@ def run_eval(symbol: str, data_dir: str = "fund_data") -> FactCheckReport:
     print(f"幻觉率：{aggregate.hallucination_rate:.1%}")
 
     # 逐条打印幻觉明细
-    print(f"\n=== 幻觉明细 ===")
+    print("\n=== 幻觉明细 ===")
     for text in reports:
         r = check_facts(symbol, text, truth, holdings=holdings_full)
         for issue in r.issues:
